@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Assignment Submission Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF8FF;--card:#fff;--ink:#3a3850;--mute:#6f6c89;--line:#ECE8F7;--lav:#E7E1FB;--mint:#D8F1E4;--peach:#FDE6D9;--sky:#DBEAFA;--rose:#FADCE6;--lemon:#FBF4CF;--acc:#CFC5F6;--accd:#7f73cc;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1c28;--card:#282736;--ink:#ecebf6;--mute:#a7a4c0;--line:#383650;--lav:#38355a;--mint:#25443a;--peach:#4d3a33;--sky:#2b3d55;--rose:#4e3040;--lemon:#4a452a;--acc:#5b52a0;--accd:#b9b0f5;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1c28;--card:#282736;--ink:#ecebf6;--mute:#a7a4c0;--line:#383650;--lav:#38355a;--mint:#25443a;--peach:#4d3a33;--sky:#2b3d55;--rose:#4e3040;--lemon:#4a452a;--acc:#5b52a0;--accd:#b9b0f5;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,"Segoe UI",Arial,sans-serif;line-height:1.5}
+h1,h2,h3{margin:0 0 .4em;line-height:1.2}h3{font-size:1.05rem}
+button,input,select,textarea{font:inherit;color:var(--ink)}
+input,select,textarea{width:100%;padding:.55rem .7rem;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+:focus-visible{outline:3px solid var(--accd);outline-offset:2px}
+label{display:block;font-size:.85rem;font-weight:600;color:var(--mute)}label input,label select,label textarea{margin-top:.25rem}
+.btn{border:0;background:var(--acc);padding:.55rem 1rem;border-radius:10px;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--lav)}.btn.s{background:var(--mint)}.btn.d{background:var(--rose)}.btn.g{background:var(--sky)}.btn.sm{padding:.3rem .7rem;font-size:.85rem}
+header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 1.4rem;background:var(--card);border-bottom:1px solid var(--line)}
+.brand{font-weight:800;font-size:1.1rem;display:flex;align-items:center;gap:.6rem}.logo{width:30px;height:30px;border-radius:9px;background:var(--acc);display:grid;place-items:center}
+.who{display:flex;align-items:center;gap:.7rem;font-size:.9rem}
+.wrap{display:grid;grid-template-columns:200px 1fr;gap:1.2rem;padding:1.2rem 1.4rem;max-width:1180px;margin:0 auto}
+nav{display:flex;flex-direction:column;gap:.35rem}
+nav button{text-align:left;border:0;background:transparent;padding:.65rem .9rem;border-radius:12px;font-weight:700;color:var(--mute);cursor:pointer}
+nav button.on{background:var(--lav);color:var(--ink)}nav button:hover{background:var(--lav)}
+main{min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem;margin-bottom:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin-bottom:1rem}
+.stat{border-radius:16px;padding:1rem}.stat b{display:block;font-size:1.8rem;line-height:1.1}.stat span{font-size:.85rem;color:var(--mute)}
+.chip{display:inline-block;padding:.12rem .65rem;border-radius:99px;font-size:.78rem;font-weight:700;background:var(--lav)}
+.Pending{background:var(--lemon)}.Submitted{background:var(--sky)}.Late{background:var(--peach)}.Missed{background:var(--rose)}.Graded{background:var(--mint)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:.6rem .7rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}th{color:var(--mute);font-weight:700;background:var(--bg)}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.8rem}.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.ac{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:flex-start}.mute{color:var(--mute);font-size:.88rem}
+.bar{height:9px;border-radius:9px;background:var(--line);overflow:hidden;min-width:90px}.bar i{display:block;height:100%;background:var(--accd);border-radius:9px}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:2.5rem;align-items:center;max-width:1050px;margin:0 auto;padding:3.5rem 1.4rem}
+.hero h1{font-size:2.7rem;letter-spacing:-.02em}.feat{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0}
+.demo{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
+#toast{position:fixed;left:50%;bottom:1.4rem;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.6rem 1.1rem;border-radius:12px;display:none;z-index:20;max-width:90%}
+#modal{display:none;position:fixed;inset:0;background:rgba(40,38,60,.35);place-items:center;z-index:10;padding:1rem}#modal .card{max-width:440px;width:100%;margin:0}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}nav{flex-direction:row;overflow-x:auto}.hero{grid-template-columns:1fr;padding:2rem 1.2rem}.hero h1{font-size:2.1rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="app"></div><div id="toast" role="status"></div><div id="modal"></div>
+<script>
+const $=i=>document.getElementById(i),DAY=864e5;
+const fmt=t=>new Date(t).toLocaleString("en-IN",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const loc=t=>new Date(t-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16);
+function seed(){const n=Date.now(),D=DAY;
+const st=[["2025DADBT10112","K.Devikamani"],["2025DADBT10113","K.Hemalatha"],["2025DADBT10114","K.Lasya"],["2025DADBT10115","K.Poojitha"],["2025DADBT10116","K.Abinash"]];
+const users=[{id:1,name:"System Admin",role:"Administrator",user:"admin",pw:"demo123"},{id:2,name:"Head of Department",role:"HOD",user:"hod",pw:"demo123"},{id:3,name:"P. Srinivasa Rao",role:"Faculty",user:"faculty",pw:"demo123"}].concat(st.map((s,i)=>({id:11+i,name:s[1],role:"Student",user:s[0],pw:"demo123",sec:"CAD-02"})));
+return{users,sections:["CAD-01","CAD-02"],nid:100,
+subjects:[{id:1,name:"Software Engineering",code:"SE",fac:3},{id:2,name:"Database Management",code:"DBMS",fac:3},{id:3,name:"Python Programming",code:"PY",fac:3}],
+assignments:[{id:1,title:"SRS Document",desc:"Prepare the Software Requirements Specification for your project.",sub:1,sec:"CAD-02",due:n-5*D,max:10,late:true,by:3},
+{id:2,title:"ER Diagram Design",desc:"Design an ER diagram for a library system.",sub:2,sec:"CAD-02",due:n-2*D,max:10,late:false,by:3},
+{id:3,title:"Data Analysis Mini Task",desc:"Analyse the given CSV file using pandas.",sub:3,sec:"CAD-02",due:n+20*36e5,max:20,late:true,by:3},
+{id:4,title:"Use Case Modeling",desc:"Draw use case diagrams for the tracker project.",sub:1,sec:"CAD-02",due:n+4*D,max:10,late:true,by:3},
+{id:5,title:"SQL Queries Set",desc:"Solve the 15 SQL practice queries.",sub:2,sec:"CAD-02",due:n+6*D,max:15,late:false,by:3}],
+subs:[{id:1,a:1,s:11,file:"srs_team.pdf",at:n-6*D,status:"Submitted",marks:9,fb:"Well structured and complete."},
+{id:2,a:1,s:12,file:"srs.docx",at:n-4*D,status:"Late",marks:7,fb:"Good content, but submitted late."},
+{id:3,a:1,s:13,file:"srs_v2.pdf",at:n-5.5*D,status:"Submitted",marks:null,fb:""},
+{id:4,a:2,s:11,file:"er_design.zip",at:n-2.5*D,status:"Submitted",marks:null,fb:""},
+{id:5,a:1,s:14,file:"srs_final.pdf",at:n-4.5*D,status:"Late",marks:null,fb:""}]}}
+function load(){try{const r=localStorage.getItem("ast_db_v1");if(r)return JSON.parse(r)}catch(e){}return seed()}
+function save(){try{localStorage.setItem("ast_db_v1",JSON.stringify(db))}catch(e){}}
+let db=load(),me=null,tab="",sel=null,flt="all",editId=null;
+const U=i=>db.users.find(u=>u.id==i),S=i=>db.subjects.find(s=>s.id==i),A=i=>db.assignments.find(a=>a.id==i);
+const sb=(a,s)=>db.subs.find(x=>x.a==a&&x.s==s),studs=c=>db.users.filter(u=>u.role=="Student"&&(!c||u.sec==c));
+const stat=(a,s)=>{const x=sb(a.id,s);return x?(x.marks!=null?"Graded":x.status):(Date.now()>a.due?"Missed":"Pending")};
+const chip=s=>`<span class="chip ${s}">${s}</span>`,tbl=(h,r)=>`<div class="tw"><table><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${r.join("")||`<tr><td colspan="${h.length}" class="mute">Nothing here yet.</td></tr>`}</table></div>`;
+const tr=c=>`<tr>${c.map(x=>`<td>${x}</td>`).join("")}</tr>`,card=(t,b)=>`<div class="card"><h3>${t}</h3>${b}</div>`;
+const stc=(l,v,c)=>`<div class="stat" style="background:var(--${c})"><b>${v}</b><span>${l}</span></div>`;
+const bar=p=>`<div class="row"><div class="bar"><i style="width:${p}%"></i></div><span>${p}%</span></div>`;
+function toast(m){const t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display="none",2800)}
+function sSum(id){const u=U(id),as=db.assignments.filter(a=>a.sec==u.sec),r={n:as.length,Pending:0,Submitted:0,Late:0,Missed:0,Graded:0,done:0,ontime:0};
+as.forEach(a=>{r[stat(a,id)]++;const x=sb(a.id,id);if(x){r.done++;if(x.at<=a.due)r.ontime++}});r.pct=r.n?Math.round(r.done/r.n*100):0;return r}
+const can=(a,id)=>{const x=sb(a.id,id);if(x&&x.marks!=null)return false;return Date.now()<=a.due||(a.late&&!x)};
+const TABS={Student:[["dash","Dashboard"],["asg","Assignments"],["grades","Grades"]],Faculty:[["dash","Dashboard"],["create","Assignments"],["subm","Submissions"],["rep","Reports"]],HOD:[["dash","Overview"],["mon","Monitor"],["rep","Reports"]],Administrator:[["users","Users"],["setup","Subjects and sections"],["rep","Reports"]]};
+function rep(){const as=db.assignments;
+const a1=as.map(a=>{const ss=studs(a.sec),xs=db.subs.filter(x=>x.a==a.id),late=xs.filter(x=>x.status=="Late").length,left=ss.length-xs.length,g=xs.filter(x=>x.marks!=null);
+return tr([esc(a.title),S(a.sub).code,a.sec,ss.length,xs.length-late,late,Date.now()>a.due?left:0,Date.now()>a.due?0:left,g.length?(g.reduce((t,x)=>t+x.marks,0)/g.length).toFixed(1)+" / "+a.max:"Not graded"])});
+const a2=studs().map(u=>{const r=sSum(u.id);return tr([esc(u.name),u.sec,r.n,r.ontime,r.done-r.ontime,r.Missed,bar(r.pct)])});
+const a3=db.subjects.map(s=>{const al=as.filter(a=>a.sub==s.id);let tot=0,dn=0;al.forEach(a=>{tot+=studs(a.sec).length;dn+=db.subs.filter(x=>x.a==a.id).length});return tr([esc(s.name),al.length,dn+" of "+tot,bar(tot?Math.round(dn/tot*100):0)])});
+return card("Assignment-wise report",tbl(["Assignment","Subject","Section","Students","On time","Late","Missed","Pending","Average marks"],a1))+card("Student-wise report",tbl(["Student","Section","Given","On time","Late","Missed","Completion"],a2))+card("Subject-wise report",tbl(["Subject","Assignments","Submissions","Submission rate"],a3))}
+const V={Student:{
+dash(){const r=sSum(me.id),as=db.assignments.filter(a=>a.sec==me.sec);
+const rem=as.filter(a=>stat(a,me.id)=="Pending"&&a.due-Date.now()<2*DAY).map(a=>`<li>Reminder: <b>${esc(a.title)}</b> is due ${fmt(a.due)}.</li>`);
+const gr=db.subs.filter(x=>x.s==me.id&&x.marks!=null).map(x=>`<li>Graded: <b>${esc(A(x.a).title)}</b>, you scored ${x.marks} out of ${A(x.a).max}.</li>`);
+const up=as.filter(a=>stat(a,me.id)=="Pending").sort((a,b)=>a.due-b.due).map(a=>tr([esc(a.title),S(a.sub).code,fmt(a.due),`<button class="btn sm" onclick="openSub(${a.id})">Submit</button>`]));
+return `<h2>Hello, ${esc(me.name)}</h2><p class="mute">Roll number ${esc(me.user)} in section ${me.sec}</p><div class="grid">${stc("Pending",r.Pending,"lemon")+stc("Submitted",r.Submitted,"sky")+stc("Late",r.Late,"peach")+stc("Missed",r.Missed,"rose")+stc("Graded",r.Graded,"mint")+stc("Completion",r.pct+"%","lav")}</div>`+card("Notifications",`<ul>${rem.concat(gr).join("")||"<li class='mute'>You are all caught up.</li>"}</ul>`)+card("Upcoming deadlines",tbl(["Assignment","Subject","Deadline",""],up))},
+asg(){const as=db.assignments.filter(a=>a.sec==me.sec&&(flt=="all"||a.sub==flt));
+return `<div class="ac"><h2>Assignments</h2><select style="width:auto" onchange="flt=this.value;render()"><option value="all">All subjects</option>${db.subjects.map(s=>`<option value="${s.id}" ${flt==s.id?"selected":""}>${esc(s.name)}</option>`).join("")}</select></div>`+(as.map(a=>{const s=stat(a,me.id),x=sb(a.id,me.id);
+return `<div class="card"><div class="ac"><div><h3>${esc(a.title)} ${chip(s)}</h3><div class="mute">${esc(S(a.sub).name)}, due ${fmt(a.due)}, ${a.max} marks${a.late?"":", no late submissions"}</div></div>${can(a,me.id)?`<button class="btn" onclick="openSub(${a.id})">${x?"Resubmit":(Date.now()>a.due?"Submit late":"Submit")}</button>`:`<span class="mute">${s=="Graded"?"Closed":"Submission closed"}</span>`}</div><p>${esc(a.desc)}</p>${x?`<div class="mute">Submitted ${fmt(x.at)} as ${esc(x.file)}</div>`:""}${x&&x.marks!=null?`<p><b>${x.marks} / ${a.max}</b> ${esc(x.fb)}</p>`:""}</div>`}).join("")||card("No assignments","<p class='mute'>Nothing has been assigned yet.</p>"))},
+grades(){return `<h2>Grades and feedback</h2>`+card("Your results",tbl(["Assignment","Subject","Submitted","Status","Marks","Feedback"],db.assignments.filter(a=>a.sec==me.sec).map(a=>{const x=sb(a.id,me.id);return tr([esc(a.title),S(a.sub).code,x?fmt(x.at):"-",chip(stat(a,me.id)),x&&x.marks!=null?x.marks+" / "+a.max:"-",esc(x?x.fb:"")])})))}},
+Faculty:{
+dash(){const mine=db.assignments.filter(a=>a.by==me.id),ids=mine.map(a=>a.id),xs=db.subs.filter(x=>ids.includes(x.a));
+return `<h2>Faculty dashboard</h2><div class="grid">${stc("Assignments published",mine.length,"lav")+stc("Submissions received",xs.length,"sky")+stc("Waiting for grading",xs.filter(x=>x.marks==null).length,"lemon")+stc("Late submissions",xs.filter(x=>x.status=="Late").length,"peach")}</div>`+card("Your assignments",tbl(["Assignment","Section","Deadline","Submissions"],mine.map(a=>tr([esc(a.title),a.sec,fmt(a.due),db.subs.filter(x=>x.a==a.id).length+" of "+studs(a.sec).length]))))},
+create(){const e=editId?A(editId):{title:"",desc:"",sub:db.subjects[0]&&db.subjects[0].id,sec:db.sections[0],due:Date.now()+7*DAY,max:10,late:true};
+const o=(l,sel)=>l.map(([v,t])=>`<option value="${v}" ${v==sel?"selected":""}>${esc(t)}</option>`).join("");
+return `<h2>Assignments</h2>`+card(editId?"Edit assignment":"Create assignment",`<div class="fg"><label>Title<input id="f_t" value="${esc(e.title)}"></label><label>Subject<select id="f_s">${o(db.subjects.map(s=>[s.id,s.name]),e.sub)}</select></label><label>Section<select id="f_c">${o(db.sections.map(s=>[s,s]),e.sec)}</select></label><label>Deadline<input id="f_d" type="datetime-local" value="${loc(e.due)}"></label><label>Maximum marks<input id="f_m" type="number" min="1" value="${e.max}"></label><label>Late submission<select id="f_l"><option value="1" ${e.late?"selected":""}>Allowed</option><option value="0" ${e.late?"":"selected"}>Not allowed</option></select></label></div><label style="margin:.8rem 0">Instructions<textarea id="f_i" rows="3">${esc(e.desc)}</textarea></label><div class="row"><button class="btn s" onclick="saveA()">${editId?"Save changes":"Publish assignment"}</button>${editId?`<button class="btn" onclick="editId=null;render()">Cancel</button>`:""}</div>`)+
+card("Published assignments",tbl(["Assignment","Section","Deadline","Extend deadline",""],db.assignments.filter(a=>a.by==me.id).map(a=>tr([esc(a.title),a.sec,fmt(a.due),`<div class="row"><input id="ex${a.id}" type="datetime-local" style="width:auto"><button class="btn g sm" onclick="ext(${a.id})">Extend</button></div>`,`<div class="row"><button class="btn sm" onclick="editId=${a.id};render()">Edit</button><button class="btn d sm" onclick="del(${a.id})">Delete</button></div>`]))))},
+subm(){const mine=db.assignments.filter(a=>a.by==me.id);if(!sel||!A(sel))sel=mine[0]&&mine[0].id;const a=A(sel);
+return `<h2>Submissions</h2><label style="max-width:360px;margin-bottom:1rem">Choose assignment<select onchange="sel=+this.value;render()">${mine.map(m=>`<option value="${m.id}" ${m.id==sel?"selected":""}>${esc(m.title)} (${m.sec})</option>`).join("")}</select></label>`+(a?card(esc(a.title),tbl(["Student","Status","Submitted","File","Marks","Feedback",""],studs(a.sec).map(u=>{const x=sb(a.id,u.id);return tr([esc(u.name)+`<div class="mute">${esc(u.user)}</div>`,chip(stat(a,u.id)),x?fmt(x.at):"-",x?`<button class="btn sm g" onclick="toast('Downloading ${esc(x.file)}')">${esc(x.file)}</button>`:"-",x?`<input id="m${x.id}" type="number" min="0" max="${a.max}" value="${x.marks==null?"":x.marks}" style="width:80px"> / ${a.max}`:"-",x?`<input id="b${x.id}" value="${esc(x.fb)}">`:"-",x?`<button class="btn s sm" onclick="grade(${x.id})">Save grade</button>`:""])}))):card("No assignments","<p class='mute'>Create an assignment first.</p>"))},
+rep:rep},
+HOD:{
+dash(){const as=db.assignments;let tot=0,on=0,lt=0,ms=0;as.forEach(a=>studs(a.sec).forEach(u=>{tot++;const x=sb(a.id,u.id);if(x){x.at<=a.due?on++:lt++}else if(Date.now()>a.due)ms++}));
+return `<h2>Department overview</h2><div class="grid">${stc("Assignments",as.length,"lav")+stc("Submitted on time",on,"sky")+stc("Late",lt,"peach")+stc("Missed",ms,"rose")+stc("Submission rate",(tot?Math.round((on+lt)/tot*100):0)+"%","mint")}</div>`+card("Subject-wise statistics",tbl(["Subject","Assignments","Students expected","Submitted","Rate"],db.subjects.map(s=>{const al=as.filter(a=>a.sub==s.id);let t=0,d=0;al.forEach(a=>{t+=studs(a.sec).length;d+=db.subs.filter(x=>x.a==a.id).length});return tr([esc(s.name),al.length,t,d,bar(t?Math.round(d/t*100):0)])})))},
+mon(){const r=[];db.assignments.forEach(a=>studs(a.sec).forEach(u=>{const s=stat(a,u.id);if(s=="Pending"||s=="Missed")r.push(tr([esc(u.name),esc(a.title),S(a.sub).code,fmt(a.due),chip(s=="Missed"?"Missed":"Pending")]))}));
+return `<h2>Pending and overdue work</h2>`+card("Students with open assignments",tbl(["Student","Assignment","Subject","Deadline","Status"],r))},rep:rep},
+Administrator:{
+users(){return `<h2>Users</h2>`+card("Add user",`<div class="fg"><label>Full name<input id="u_n"></label><label>Username<input id="u_u"></label><label>Role<select id="u_r"><option>Student</option><option>Faculty</option><option>HOD</option></select></label><label>Section (students)<select id="u_c">${db.sections.map(s=>`<option>${s}</option>`).join("")}</select></label></div><p class="mute">New accounts start with the password demo123.</p><button class="btn s" onclick="addU()">Add user</button>`)+card("All users",tbl(["Name","Username","Role","Section",""],db.users.map(u=>tr([esc(u.name),esc(u.user),u.role,u.sec||"-",u.role=="Administrator"?"":`<button class="btn d sm" onclick="delU(${u.id})">Remove</button>`]))))},
+setup(){return `<h2>Subjects and sections</h2>`+card("Add subject",`<div class="fg"><label>Subject name<input id="s_n"></label><label>Code<input id="s_c"></label><label>Faculty<select id="s_f">${db.users.filter(u=>u.role=="Faculty").map(u=>`<option value="${u.id}">${esc(u.name)}</option>`).join("")}</select></label></div><br><button class="btn s" onclick="addS()">Add subject</button>`)+card("Subjects",tbl(["Subject","Code","Faculty"],db.subjects.map(s=>tr([esc(s.name),esc(s.code),esc((U(s.fac)||{}).name||"-")]))))+card("Sections",`<div class="row"><input id="c_n" placeholder="Section name" style="width:200px"><button class="btn s" onclick="addC()">Add section</button></div><div class="feat">${db.sections.map(s=>`<span class="chip">${s}</span>`).join("")}</div>`)},rep:rep}};
+function go(t){tab=t;render();scrollTo(0,0)}
+function render(){const a=$("app");
+if(!me){a.innerHTML=`<div class="hero"><div><div class="brand"><span class="logo">&#9998;</span>Assignment Submission Tracker</div><h1>Every assignment, tracked from deadline to grade.</h1><p class="mute" style="font-size:1.05rem">Faculty publish work, students submit online, and the server records the exact time, so nobody has to chase files in chat groups.</p><div class="feat">${["Role-based access","Deadline tracking","Online submission","Grading and feedback","Reminders","Reports"].map((f,i)=>`<span class="chip" style="background:var(--${["lav","mint","sky","peach","lemon","rose"][i]})">${f}</span>`).join("")}</div></div>
+<div class="card"><h2>Sign in</h2><label>Username<input id="lu" autocomplete="username"></label><label style="margin-top:.7rem">Password<input id="lp" type="password" autocomplete="current-password"></label><p class="mute" style="margin:.8rem 0 .2rem">Try a demo account (password demo123):</p><div class="demo">${[["Student","2025DADBT10112"],["Faculty","faculty"],["HOD","hod"],["Admin","admin"]].map(d=>`<button class="btn sm g" onclick="$('lu').value='${d[1]}';$('lp').value='demo123'">${d[0]}</button>`).join("")}</div><button class="btn" style="width:100%;margin-top:.6rem" onclick="login()">Sign in</button></div></div>`;return}
+a.innerHTML=`<header><div class="brand"><span class="logo">&#9998;</span>Assignment Submission Tracker</div><div class="who"><span class="chip">${me.role}</span><span>${esc(me.name)}</span><button class="btn sm" onclick="me=null;render()">Sign out</button></div></header><div class="wrap"><nav>${TABS[me.role].map(t=>`<button class="${t[0]==tab?"on":""}" onclick="go('${t[0]}')">${t[1]}</button>`).join("")}</nav><main>${V[me.role][tab]()}</main></div>`}
+function login(){const u=db.users.find(x=>x.user==$("lu").value.trim()&&x.pw==$("lp").value);if(!u)return toast("Username or password is incorrect. Use a demo account below.");me=u;tab=TABS[u.role][0][0];sel=null;flt="all";editId=null;render()}
+function openSub(id){const a=A(id),m=$("modal");m.style.display="grid";m.innerHTML=`<div class="card"><h3>Submit: ${esc(a.title)}</h3><p class="mute">Allowed files: pdf, doc, docx, ppt, pptx, zip, txt up to 5 MB. Deadline ${fmt(a.due)}.</p><input id="fl" type="file"><div class="row" style="margin-top:1rem"><button class="btn s" onclick="doSub(${id})">Upload submission</button><button class="btn" onclick="closeM()">Cancel</button></div></div>`}
+function closeM(){$("modal").style.display="none"}
+function doSub(id){const a=A(id),f=$("fl").files[0];if(!f)return toast("Choose a file to upload.");
+if(!/\.(pdf|docx?|pptx?|zip|txt)$/i.test(f.name))return toast("This file type is not allowed. Upload a pdf, doc, ppt, zip or txt file.");
+if(f.size>5*1048576)return toast("The file is larger than 5 MB. Upload a smaller file.");
+const now=Date.now(),old=sb(id,me.id);if(now>a.due&&!a.late)return toast("The deadline has passed and late submission is not allowed.");
+const late=now>a.due,rec={id:old?old.id:db.nid++,a:id,s:me.id,file:f.name,at:now,status:late?"Late":"Submitted",marks:null,fb:""};
+db.subs=db.subs.filter(x=>x.id!=rec.id).concat(rec);save();closeM();toast(late?"Submitted late. Your faculty can see the time.":"Submitted on time.");render()}
+function saveA(){const t=$("f_t").value.trim(),d=new Date($("f_d").value).getTime(),m=+$("f_m").value;if(!t||isNaN(d)||!m)return toast("Add a title, deadline and maximum marks.");
+const o={title:t,desc:$("f_i").value.trim(),sub:+$("f_s").value,sec:$("f_c").value,due:d,max:m,late:$("f_l").value=="1"};
+if(editId)Object.assign(A(editId),o);else db.assignments.push(Object.assign({id:db.nid++,by:me.id},o));
+toast(editId?"Changes saved.":"Assignment published to "+o.sec+".");editId=null;save();render()}
+function del(id){db.assignments=db.assignments.filter(a=>a.id!=id);db.subs=db.subs.filter(x=>x.a!=id);save();toast("Assignment deleted.");render()}
+function ext(id){const v=new Date($("ex"+id).value).getTime(),a=A(id);if(isNaN(v)||v<=a.due)return toast("Pick a new deadline later than the current one.");a.due=v;save();toast("Deadline extended to "+fmt(v)+".");render()}
+function grade(id){const x=db.subs.find(s=>s.id==id),a=A(x.a),v=$("m"+id).value;if(v===""||+v<0||+v>a.max)return toast("Enter marks between 0 and "+a.max+".");x.marks=+v;x.fb=$("b"+id).value.trim();save();toast("Grade saved. The student can now see it.");render()}
+function addU(){const n=$("u_n").value.trim(),u=$("u_u").value.trim();if(!n||!u)return toast("Enter a name and username.");if(db.users.some(x=>x.user==u))return toast("That username is already taken.");
+const r=$("u_r").value;db.users.push({id:db.nid++,name:n,role:r,user:u,pw:"demo123",sec:r=="Student"?$("u_c").value:undefined});save();toast("User added.");render()}
+function delU(id){db.users=db.users.filter(u=>u.id!=id);db.subs=db.subs.filter(x=>x.s!=id);save();toast("User removed.");render()}
+function addS(){const n=$("s_n").value.trim(),c=$("s_c").value.trim();if(!n||!c)return toast("Enter a subject name and code.");db.subjects.push({id:db.nid++,name:n,code:c,fac:+$("s_f").value});save();toast("Subject added.");render()}
+function addC(){const n=$("c_n").value.trim();if(!n||db.sections.includes(n))return toast("Enter a new section name.");db.sections.push(n);save();toast("Section added.");render()}
+render();
+</script></body></html>
