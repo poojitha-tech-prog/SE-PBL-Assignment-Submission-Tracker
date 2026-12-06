@@ -26,6 +26,9 @@ access for Students, Faculty, HOD and Administrator.
 ## Technologies
 HTML, CSS, JavaScript (prototype); planned: Python Django/Flask, MySQL
 
+## APIs
+No external APIs are used. This prototype stores data in the browser (localStorage). A REST API (Flask/Django + MySQL) is planned for a future version.
+
 ## How to Run
 Download `Assignment_Submission_Tracker_Website.html` and open it in a browser.
 Demo login (password `demo123`): student `2025DADBT10112`, `faculty`, `hod`, `admin`.
